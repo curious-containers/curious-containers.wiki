@@ -27,7 +27,7 @@ There are two ways to transfer files/directories to the user in cc-faice:
 
 
 ## Agency
-There are two ways to transfer files/directories to the user in cc-faice:
+There are two ways to transfer files/directories to the user of the agency:
 - **GridFS:** Files are copied into the MongoDB GridFS storage of the agency after the agent exited.
 - **connectors:** Files/Directories are send by connectors specified in the outputs section of the red file.
 
