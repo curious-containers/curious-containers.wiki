@@ -20,10 +20,10 @@ The third part is the execution of the agent as part of the execution engine. Th
   - Resolve input references
 - Create/start docker container
 - Copy blue agent, blue file, outputs/inputs directory into container
-- **blue agent process**
+- **run Agent**
 
 
-## Blue Agent Process
+## Agent
 - Build command from inputs
 - Protected key resolution (remove underscores)
 - Check cli-version of all connectors
