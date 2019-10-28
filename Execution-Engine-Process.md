@@ -21,6 +21,7 @@ The third part is the execution of the agent as part of the execution engine. Th
 - Create/start docker container
 - Copy blue agent, blue file, outputs/inputs directory into container
 - **run Agent**
+- investigate agent results
 
 
 ## Agent
