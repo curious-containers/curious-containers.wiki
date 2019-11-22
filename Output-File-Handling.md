@@ -23,7 +23,7 @@ There are two ways to transfer files/directories to the user in cc-faice:
 - no *files/directories* are send by connectors
 
 - stdout/stderr is *not* send by connector
-- stdout/stderr are both copied into the *outputs-directory*, with the name given by the red file
+- stdout/stderr are both copied into the *outputs-directory*. They are named after the user specification in the RED file. If the user has not provided a name for stdout/stderr they are named `stdout.txt` respectively `stderr.txt`.
 
 
 ## Agency
