@@ -18,3 +18,68 @@ The main tasks of the Restricted RED Agent are the following (see [here](https:/
 If the agent finished successfully the following files/directories are expected to be on disk:
 - all files/directories, which are defined in the cli section of the user process (except they are optional).
 - stdout/stderr of the user process should be saved in a file, that is named by the `cli.stdout / cli.stderr` attribute in the Restricted RED File.
+
+## Agent stdout
+The stdout of the restricted agent has to be a json formatted dictionary with the following content:
+
+```json
+{
+  "command": "...",
+  "process": {"returnCode": 0},
+  "debugInfo": "...",
+  "inputs": "...",
+  "outputs": "...",
+  "state": "succeeded/failed"
+}
+```
+
+#### command
+The base command that is executed. This is given as list of strings.
+
+#### process
+A dictionary containing the `returnCode` of the user process, if the user process was executed, otherwise `null`.
+
+#### debugInfo
+A list of strings describing the error, that happened during the agent execution. `null` if no error occurred.
+
+#### inputs
+A dictionary mapping input keys (specified in restricted RED) to metadata of the input files/directories.
+
+```json
+"inputs": {
+  "myinputkey": {
+    "class": "...",
+    "path": "...",
+    "checksum": "...",
+    "size": "...",
+    "listing": "..."
+  }
+}
+```
+
+- The `class` attribute specifies whether the given input key describes an input file ("File") or directory ("Directory").
+- The `path` attribute specifies the path of the retrieved file inside the docker container.
+- The `checksum` attribute specifies the SHA1 checksum of the file. This is attribute is not present for directories. The checksum has to be in the form `sha1${hex of checksum}`.
+- The `size` attribute specifies the size of the file in bytes as given by the python function `os.path.getsize()`. This attribute is not present for directories.
+- The `listing` attribute gives information about the subfiles/subdirectories of an directory. This attribute is not present for files.
+
+#### outputs
+A dictionary mapping output keys (specified in restricted RED) to metadata of the output files/directories.
+
+```json
+"outputs:" {
+  "myoutputkey": {
+    "class": "...",
+    "glob": "...",
+    "path": "...",
+    "checksum": "...",
+    "size": "..."
+  }
+}
+```
+
+- The `class` attribute specifies whether the given output key describes an output file ("File") or directory ("Directory").
+- The `glob` attribute is the globing used to identify the file/directory. This is specified in the restricted RED file.
+- The `path` attribute specifies the path of the file/directory inside the docker container, that was resolved from `glob`. If more than one file/directory was found it contains a list of paths. If no file/directory was found it is null.
+- The `checksum` attribute specifies the SHA1 checksum of the file. This is attribute is not present for directories. The checksum has to be in the form `sha1${hex of checksum}`.
+- The `size` attribute specifies the size of the file in bytes as given by the python function `os.path.getsize()`. This attribute is not present for directories.
