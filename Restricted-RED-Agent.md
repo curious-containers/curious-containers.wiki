@@ -83,3 +83,6 @@ A dictionary mapping output keys (specified in restricted RED) to metadata of th
 - The `path` attribute specifies the path of the file/directory inside the docker container, that was resolved from `glob`. If more than one file/directory was found it contains a list of paths. If no file/directory was found it is null.
 - The `checksum` attribute specifies the SHA1 checksum of the file. This is attribute is not present for directories. The checksum has to be in the form `sha1${hex of checksum}`.
 - The `size` attribute specifies the size of the file in bytes as given by the python function `os.path.getsize()`. This attribute is not present for directories.
+
+#### state
+One of "succeeded" of "failed" depending on whether the agent succeeded of failed.
