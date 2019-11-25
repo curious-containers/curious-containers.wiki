@@ -19,11 +19,12 @@ There are two ways to transfer files/directories to the user in cc-faice:
 - if there is a name specified for stdout, stdout is copied to the output-directory (same for stderr)
 
 ### If the executed process fails:
-- no *files/directories* are transferred into the *outputs-directory* (stdout/stderr excluded)
+- no *files/directories* are transferred into the *outputs-directory* (except stdout/stderr)
 - no *files/directories* are send by connectors
 
 - stdout/stderr is *not* send by connector
 - stdout/stderr are both copied into the *outputs-directory*. They are named after the user specification in the RED file. If the user has not provided a name for stdout/stderr they are named `stdout.txt` respectively `stderr.txt`.
+  - If the agent failed before the user process was executed, stdout/stderr are not created. This is possible, if an input connector fails.
 
 
 ## Agency
