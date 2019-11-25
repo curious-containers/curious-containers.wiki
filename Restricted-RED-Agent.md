@@ -25,7 +25,10 @@ The stdout of the restricted agent has to be a json formatted dictionary with th
 ```json
 {
   "command": "...",
-  "process": {"returnCode": 0},
+  "process": {
+    "returnCode": 0,
+    "executed": true
+  },
   "debugInfo": "...",
   "inputs": "...",
   "outputs": "...",
@@ -37,7 +40,7 @@ The stdout of the restricted agent has to be a json formatted dictionary with th
 The base command that is executed. This is given as list of strings.
 
 #### process
-A dictionary containing the `returnCode` of the user process, if the user process was executed, otherwise `null`.
+A dictionary containing the `returnCode` of the user process and the information whether the user process was executed or not. If the user process was executed, `returnCode` specifies the return code of the user process and `executed` is `true`. If the user process was not executed `returnCode` is `null` and `executed` is `false`.
 
 #### debugInfo
 A list of strings describing the error, that happened during the agent execution. `null` if no error occurred.
