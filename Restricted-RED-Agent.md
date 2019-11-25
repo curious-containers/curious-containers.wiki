@@ -25,10 +25,7 @@ The stdout of the restricted agent has to be a json formatted dictionary with th
 ```json
 {
   "command": "...",
-  "process": {
-    "returnCode": 0,
-    "executed": true
-  },
+  "process": "...",
   "debugInfo": "...",
   "inputs": "...",
   "outputs": "...",
@@ -40,7 +37,23 @@ The stdout of the restricted agent has to be a json formatted dictionary with th
 The base command that is executed. This is given as list of strings.
 
 #### process
-A dictionary containing the `returnCode` of the user process and the information whether the user process was executed or not. If the user process was executed, `returnCode` specifies the return code of the user process and `executed` is `true`. If the user process was not executed `returnCode` is `null` and `executed` is `false`.
+A dictionary containing the following information:
+- The `returnCode` of the user process
+- The information whether the user process was executed or not
+- The location of the stdout/stderr files
+
+If the user process was executed, `returnCode` specifies the return code of the user process and `executed` is `true`. The fields `stdout` and `stderr` are filled with the paths of the files containing the stdout/stderr of the user process.
+
+If the user process was not executed `returnCode` is `null` and `executed` is `false`. The fields `stdout` and `stderr` are `null`.
+
+```json
+{
+  "returnCode": 0,
+  "executed": true,
+  "stdout": "/path/to/stdout.txt",
+  "stderr": "/path/to/stderr.txt"
+}
+```
 
 #### debugInfo
 A list of strings describing the error, that happened during the agent execution. `null` if no error occurred.
