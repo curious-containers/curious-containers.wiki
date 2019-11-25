@@ -64,7 +64,7 @@ A dictionary mapping input keys (specified in restricted RED) to metadata of the
 - The `listing` attribute gives information about the subfiles/subdirectories of an directory. This attribute is not present for files.
 
 #### outputs
-A dictionary mapping output keys (specified in restricted RED) to metadata of the output files/directories.
+A dictionary mapping output keys (specified in restricted RED) to metadata of the output files/directories. If an error occurred before the execution of the output connectors `outputs` is `null`.
 
 ```json
 "outputs:" {
