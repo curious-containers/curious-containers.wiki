@@ -16,7 +16,8 @@ The third part is the execution of the agent as part of the execution engine. Th
 - Convert Red to Restricted Red:
   - Split batches
   - Preprocessing as defined in CWL Standard (See [here](https://www.commonwl.org/v1.0/CommandLineTool.html#CommandInputRecordSchema)) (to be implemented)
-  - Normalize base command by converting it to `list[str]`
+  - Normalize `baseCommand` by converting it to `list[str]`
+    - If the RED data does not specify a `baseCommand` convert it to an empty list 
   - Generate `path`, `nameroot`, `nameext`
   - Resolve input references
 - Create/start docker container
