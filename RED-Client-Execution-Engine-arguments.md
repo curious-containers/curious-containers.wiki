@@ -22,3 +22,4 @@ The following cli arguments are forwarded to the Execution Engine. Arguments are
 | `--insecure` | If present the execution engine should allow to run docker containers with SYS_ADMIN capabilities to support FUSE-mounts | ![Yes][Yes] | ![No][No] |
 | `--gpu-ids ID0,...` | The execution engine should use the GPUs identified by the given GPU-ids to execute the experiment. | ![Yes][Yes] | ![No][No] |
 | `--disable-retry` | If present, the execution engine should stop the experiment execution, if the experiment failed. Otherwise the execution engine is allowed to retry the experiment. | ![No][No] | ![Yes][Yes] |
+| `--disable-connector-validation` | If set, the execution engine should skip the connector validation. | ![Yes][Yes] | ![Yes][Yes] |
